@@ -1,0 +1,17 @@
+{
+  "name": "Báo Cáo Tồn Rổ Thùng",
+  "short_name": "Báo Cáo Kho",
+  "start_url": "/bao-cao-ton/",
+  "scope": "/bao-cao-ton/",
+  "display": "standalone",
+  "background_color": "#f0f4f8",
+  "theme_color": "#2b6cb0",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
