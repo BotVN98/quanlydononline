@@ -5,6 +5,11 @@
 <meta name="apple-mobile-web-app-title" content="Đơn Online">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#22c55e">
+  <style>
+  #splash{position:fixed;inset:0;z-index:99999;background:#7fae7a;display:flex;align-items:center;justify-content:center;transition:opacity .5s ease;}
+  #splash.hide{opacity:0;pointer-events:none;}
+  #splash img{max-width:100%;max-height:100%;object-fit:contain;}
+</style>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,6 +22,10 @@
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 <style>
 /* ===== CORE ===== */
+  <div id="splash"><img src="splash.png" alt="Bách Hóa Xanh Online"></div>
+  <script>
+  (function(){var s=document.getElementById('splash');if(!s)return;function hide(){s.classList.add('hide');setTimeout(function(){s.remove();},600);}window.addEventListener('load',function(){setTimeout(hide,1200);});setTimeout(hide,3500);})();
+</script>
 body { font-family: 'Segoe UI', Tahoma, sans-serif; }
 .tab-active { background: #2563eb !important; color: #fff !important; }
 .tab-btn:hover { background: #e5e7eb; }
