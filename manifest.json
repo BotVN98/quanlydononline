@@ -1,11 +1,14 @@
 {
-  "name": "Báo Cáo Tồn Rổ Thùng",
-  "short_name": "Báo Cáo Kho",
-  "start_url": "/bao-cao-ton/",
-  "scope": "/bao-cao-ton/",
+  "name": "Quản Lý Đơn Online",
+  "short_name": "Đơn Online",
+  "description": "Quản lý đơn online - Bách Hóa Xanh",
+  "start_url": "/quanlydononline/",
+  "scope": "/quanlydononline/",
   "display": "standalone",
-  "background_color": "#f0f4f8",
-  "theme_color": "#2b6cb0",
+  "orientation": "portrait",
+  "background_color": "#7fae7a",
+  "theme_color": "#22c55e",
+  "lang": "vi",
   "icons": [
     {
       "src": "icon.png",
