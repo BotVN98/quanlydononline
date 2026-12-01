@@ -1,20 +1,46 @@
 {
-  "name": "Quản Lý Đơn Online",
-  "short_name": "Đơn Online",
-  "description": "Quản lý đơn online - Bách Hóa Xanh",
-  "start_url": "/quanlydononline/",
-  "scope": "/quanlydononline/",
+  "name": "Cảnh báo Fresh 7 ngày",
+  "short_name": "Fresh 7",
+  "description": "Cảnh báo và quản lý hàng tươi sống theo chu kỳ 7 ngày - Bách Hóa Xanh",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#7fae7a",
-  "theme_color": "#22c55e",
+  "background_color": "#F2F2F7",
+  "theme_color": "#0A9B4A",
   "lang": "vi",
+  "dir": "ltr",
+  "categories": ["business", "productivity", "utilities"],
   "icons": [
     {
-      "src": "icon.png",
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
