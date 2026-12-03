@@ -1315,13 +1315,14 @@ document.documentElement.classList.add(/Android/i.test(navigator.userAgent)?'is-
 
 function openGuide(){const R=(v,i,c,t,d)=>`<button class="g2r" data-gt="${v}" style="--c:${c}"><i class="g2i">${ic(i)}</i><span><b>${t}</b><small>${d}</small></span><em>›</em></button>`;
 const miss=staleFiles(),hasStaff=S.staff.length>0;
-const s3=hasStaff?R('fresh','box','var(--org)','3 • Chốt nhập','Bấm SP xem gợi ý • Copy mã • TĂNG / GIẢM / NGƯNG'):R('plan','users','#8B5CE0','3 • Thêm NV','Chưa có NV — thêm tên + chuyên doanh để chia mục tiêu • Sáng / Chiều');
-$('sbody').innerHTML=`<h3 style="font-size:18px">Hướng dẫn nhanh — 4 bước</h3><div class="meta">Chạm từng bước để mở luôn</div>
+const s3=hasStaff?R('plan','users','#8B5CE0','3 • Nhân viên','Mục tiêu chia Sáng / Chiều • Thực bán từng người xem ở tab So sánh'):R('plan','users','#8B5CE0','3 • Thêm NV','Chưa có NV — thêm tên + chuyên doanh để chia mục tiêu • Sáng / Chiều');
+$('sbody').innerHTML=`<h3 style="font-size:18px">Hướng dẫn nhanh — 6 bước</h3><div class="meta">Chạm từng bước để mở luôn</div>
 ${miss.length?`<div class="al w" style="margin-bottom:10px">${ic('alert','ai')}<div><b>Cần nạp:</b> ${miss.join(' • ')}</div></div>`:''}
-<div class="g2">${R('util','upload','var(--blue)','1 • Nạp file','File Tháng + File Ngày một lần • Fresh 7 ngày nạp riêng • Nhầm thì Hoàn tác')}${R('today','home','var(--grn)','2 • Hôm nay','Mục tiêu • Hàng cần bán • Xong bấm ✓')}${s3}${R('today','share','var(--red)','4 • Báo cáo','Copy text LINE • Xuất ảnh')}</div>
+<div class="g2">${R('util','upload','var(--blue)','1 • Nạp file','Nạp nhiều file một lần, app tự nhận loại • Fresh 7 ngày nạp riêng • Nạp nhầm: bấm Hoàn tác ở thông báo hiện ngay sau khi nạp (khoảng 7 giây)')}${R('today','home','var(--grn)','2 • Hôm nay','Mục tiêu • Hàng cần bán • Cần xử lý ngay: xong bấm ✓ (tự reset mỗi ngày) • Xu hướng 14 ngày: cột = thực tế, vạch = mục tiêu')}${s3}${R('fresh','box','var(--org)','4 • Fresh 7N','Tìm SP • Lọc • Bấm SP xem gợi ý • Copy mã • Kế hoạch nhập kỳ tới')}${R('compare','layers','#14A5B8','5 • So sánh','Mục tiêu vs thực tế • Thực bán từng NV theo ngày • Rà soát thiếu file / lệch siêu thị / thiếu ngày')}${R('util','share','var(--red)','6 • Báo cáo & sao lưu','Copy text LINE • Xuất ảnh • Sao lưu JSON trước khi đổi máy (quá 7 ngày app sẽ nhắc) • Khôi phục từ file .json')}${R('util','util','var(--sec)','Tùy chỉnh','Cài đặt kế hoạch: giờ mở / đóng cửa • hệ số thứ • giao diện • sự kiện riêng (+%)')}</div>
 <div class="mini2" style="margin:2px 0 10px">Fresh • FMCG • Đông mát (Thu ngân)</div>
 <div class="g2p"><span class="pill up">TĂNG</span><span class="pill keep">GIỮ</span><span class="pill down">GIẢM</span><span class="pill stop">NGƯNG</span><span class="pill abn">KT TỒN</span></div>
-
+<div class="note" style="margin-bottom:12px;line-height:1.55"><b>TĂNG</b>: bán vượt hoặc sát lượng nhập, nên tăng nhập • <b>GIỮ</b>: bán ổn, giữ lượng nhập • <b>GIẢM</b>: bán chậm hoặc GG cao • <b>NGƯNG</b>: nhập mà không bán, hoặc bán dưới 40% lượng nhập • <b>KT TỒN</b>: bán hàng tồn cũ hoặc bất thường, cần kiểm tra tồn kho</div>
+<div class="note" style="margin-bottom:12px;line-height:1.55">Mở lại hướng dẫn bất cứ lúc nào: bấm nút <b>?</b> ở góc trên bên phải, hoặc vào <b>Tiện ích</b> → <b>Sao lưu &amp; hướng dẫn</b> → <b>Hướng dẫn</b>.</div>
 <button class="btn pri blk" data-x>${ic('check')}Đã hiểu</button>`;
 const sh=$('sheet');sh.style.transform='';sh.scrollTop=0;sh.classList.add('on');$('scrim').classList.add('on');document.body.classList.add('sh')}
 loadSaved();buildAll();
@@ -1439,6 +1440,49 @@ function tidy(){
 AFTER_BUILD.push(tidy);tidy();
 })();
 </script>
+<style>
+/* Ghi chú xuống dòng v2: mỗi ý một dòng, câu dài tự tách, không bị cắt "…" */
+.nl{white-space:pre-line!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere;line-height:1.55}
+.g2r small.nl,.planrow .mid span.nl,.pwr small.nl,.stn small.nl,.hd .sub.nl{display:block;line-height:1.5}
+.smart.nl,.note.nl{line-height:1.6}
+</style>
+<script>
+/* Ghi chú v2 — tự ngắt dòng cho dễ đọc (chạy lại mỗi khi nội dung đổi):
+   1) " • " → xuống dòng    2) ghi chú dài: hết câu (. ! ? …) và dấu ";" → xuống dòng
+   3) dấu " — " chỉ tách khi vế trước đủ dài (≥18 ký tự)    4) chuỗi ngắn giữ nguyên */
+(function(){
+const SEL='.note,.smart,.meta,.hint,#merge,#bkNote,#upSub,.bkn>span,.planrow .mid span,.g2r small,.pwr small,.stn small,.hd .sub',SHORT=34,LONG=56;
+function split(el){
+ const raw=el.textContent||'';
+ if(!/[•;.!?…—]/.test(raw))return;
+ const flat=raw.replace(/\s+/g,' ').trim();
+ if(el.classList.contains('sub')&&flat.length<=SHORT)return;
+ const long=flat.length>LONG,w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),a=[];
+ while(w.nextNode())a.push(w.currentNode);
+ let ch=false;
+ a.forEach((n,i)=>{
+  const o=n.nodeValue,last=i===a.length-1;let t=o;
+  t=t.replace(/[ \t]+•[ \t]+|^•[ \t]+|[ \t]+•$/g,'\n');
+  if(long){
+   t=t.replace(/([.!?…])[ \t]+(?=\S)/g,'$1\n');
+   if(!last)t=t.replace(/([.!?…])[ \t]+$/,'$1\n');
+   t=t.replace(/;[ \t]+(?=\S)/g,';\n');
+   t=t.replace(/[ \t]+—[ \t]+(?=\S)/g,(m,off,str)=>(off-(str.lastIndexOf('\n',off)+1))>=18?'\n':m);
+  }
+  if(i===0)t=t.replace(/^\n+/,'');
+  if(last)t=t.replace(/\n+$/,'');
+  t=t.replace(/\n{2,}/g,'\n');
+  if(t!==o){n.nodeValue=t;ch=true}
+ });
+ if(ch||raw.indexOf('\n')>=0)el.classList.add('nl');
+}
+let q=0;function run(){q=0;document.querySelectorAll(SEL).forEach(split)}
+new MutationObserver(()=>{if(!q){q=1;requestAnimationFrame(run)}}).observe(document.body,{childList:true,subtree:true});
+if(typeof AFTER_BUILD!=='undefined')AFTER_BUILD.push(run);
+run();
+})();
+</script>
+
 
 <style>
 /* Fresh 7N — Segmented chuyên nghiệp, hiện đại: 1 hàng, nền xám, thẻ trắng nổi */
